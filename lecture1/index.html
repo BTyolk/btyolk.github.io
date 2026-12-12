@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1강 · 미국주식 안전하게 투자하는 방법</title>
+<link rel="icon" href="../assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/deck.css">
+</head>
+<body data-deck="lecture1">
+<div class="deck"><div class="stage">
+
+<!-- 1. 표지 -->
+<section class="slide cover no-num">
+  <div class="bg"></div>
+  <img class="cover-banner" src="../assets/banner.jpg" alt="드림주스 - 꿈꾸는 군인의 건강한 주식스터디">
+  <div class="cover-text layout">
+    <p class="eyebrow">드림주스 주식스터디 · 1강</p>
+    <h1>미국주식 <span class="hl-blue">안전하게</span> 투자하는 방법</h1>
+  </div>
+</section>
+
+<!-- 1-1. 멘토 소개 -->
+<section class="slide" id="mentor-slide" style="padding-top:56px">
+  <div class="two layout" style="grid-template-columns: 400px 1fr; gap:56px; align-items:center; height:100%">
+    <img id="mentor-photo" class="fig-img" src="img/mentor.svg" alt="멘토 한도윤 일러스트" style="width:400px; height:540px; object-fit:cover; border-radius:20px">
+    <div class="stack" style="gap:22px">
+      <p class="kicker">멘토 소개</p>
+      <h2 id="mentor-name" style="font-size:56px">한도윤</h2>
+      <p id="mentor-tag" class="lead" style="font-size:28px"><b>매</b>일 <b>기</b>록하는 <b>사</b>람, <span class="hl-red" style="font-weight:800">매기사</span>로 활동하고 있습니다.</p>
+      <ul class="bullets" style="font-size:24px">
+        <li id="mentor-b1">전역 후 10년째 매달 <b>미국 ETF</b>를 적립식으로 모으고 있습니다.</li>
+        <li id="mentor-b2">날마다 <b>투자 일지</b>를 쓰고, 매달 <b>작은 스터디 모임</b>을 엽니다.</li>
+      </ul>
+      <div class="callout">
+        <p id="mentor-msg" style="font-size:23px; line-height:1.6">앞으로 5주간 함께하게 되어 반갑습니다.<br>서로가 <span class="mark">많이 배우는 시간</span>이 되었으면 좋겠습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 1-2. 아이스 브레이킹: 오컴의 면도날 -->
+<section class="slide">
+  <div class="two layout" style="grid-template-columns: 480px 1fr; gap:56px; align-items:center; height:100%">
+    <figure style="margin:0; display:flex; flex-direction:column; gap:10px">
+      <img class="fig-img" src="img/ockham.jpg" alt="오컴의 윌리엄 스케치(1341년 필사본)" style="width:480px">
+      <figcaption class="muted" style="font-size:15px">오컴의 윌리엄(William of Ockham) 스케치, 1341년 필사본 <span style="opacity:.8">· Wikimedia Commons(퍼블릭 도메인)</span></figcaption>
+    </figure>
+    <div class="stack" style="gap:26px">
+      <p class="kicker">아이스 브레이킹</p>
+      <p class="big-statement" style="font-size:52px"><span class="hl-blue">오컴의 면도날</span>이<br>뭔지 아시나요?</p>
+      <p class="lead" style="font-size:26px">이번 5주간 강의의 <span class="mark">핵심 메시지</span>입니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Part 1 -->
+<section class="slide section">
+  <div class="bg"></div>
+  <p class="part">Part 1</p>
+  <h2>주식 투자가 위험하다는 착각</h2>
+</section>
+
+<!-- 4-1. 아무것도 안 하는 것이 더 위험하다 (빅맥지수) -->
+<section class="slide" style="gap:18px">
+  <p class="kicker">빅맥지수로 보는 돈의 가치</p>
+  <h2>아무것도 안 하는 것이 <span class="hl-red">더 위험하다</span></h2>
+  <div class="two layout" style="grid-template-columns: 1fr 1.2fr; align-items: stretch">
+    <table class="tbl">
+      <tr><th>연도</th><th class="r">빅맥 가격</th><th class="r">1만 원이면</th></tr>
+      <tr><td>2000년</td><td class="r">3,000원</td><td class="r"><b>3.3개</b></td></tr>
+      <tr><td>2010년</td><td class="r">3,400원</td><td class="r"><b>2.9개</b></td></tr>
+      <tr><td>2020년</td><td class="r">4,500원</td><td class="r"><b>2.2개</b></td></tr>
+      <tr class="em"><td>2026년</td><td class="r">5,700원</td><td class="r"><b>1.75개</b></td></tr>
+    </table>
+    <div class="stack">
+      <div class="card" style="padding:16px 22px; gap:6px">
+        <h3>① <span class="muted">물가 상승</span>으로 보면</h3>
+        <p>빅맥 가격이 3,000원 → 5,700원, 약 <b>1.9배</b> 올랐다.</p>
+      </div>
+      <div class="card" style="padding:16px 22px; gap:6px; border-color: var(--red)">
+        <h3>② <span class="hl-red">화폐가치 하락</span>으로 보면</h3>
+        <p>빅맥은 그대로인데 1만 원으로 살 수 있는 빅맥이<br>3.3개 → 1.75개. <b>1만 원의 가치가 약 절반</b>으로 줄었다.</p>
+      </div>
+    </div>
+  </div>
+  <div class="callout">
+    <p style="font-size:24px; line-height:1.55">현금만 쥐고 가만히 있으면, <b>아무것도 하지 않아도 돈의 가치는 계속 줄어든다.</b><br>투자를 하지 않는 것도 <span class="mark">손해를 보는 선택</span>이다.</p>
+  </div>
+  <p class="muted" style="font-size:16px">자료: The Economist 빅맥지수(한국 매장 가격, 각 연도 조사 기준. 2026년은 7월)</p>
+</section>
+
+<!-- 4-2. 금 값의 추이 -->
+<section class="slide" style="gap:18px">
+  <p class="kicker">금 1온스 가격의 추이 (미국 달러)</p>
+  <h2>금이 비싸진 걸까, <span class="hl-red">돈의 가치가 떨어진 걸까?</span></h2>
+  <div class="two layout" style="grid-template-columns: 1.35fr 1fr; align-items: stretch">
+    <div class="card" style="padding:14px 16px">
+      <svg viewBox="0 0 700 400" style="width:100%; height:auto; display:block" role="img" aria-label="금 1온스 연평균 가격, 1970년 36달러에서 2026년 10월 약 4,000달러">
+        <g font-size="14" fill="#6b5f58" font-family="inherit">
+          <g stroke="#eadfcd" stroke-width="1">
+            <line x1="70" x2="670" y1="286.7" y2="286.7"/><line x1="70" x2="670" y1="213.3" y2="213.3"/>
+            <line x1="70" x2="670" y1="140" y2="140"/><line x1="70" x2="670" y1="66.7" y2="66.7"/>
+          </g>
+          <line x1="70" x2="670" y1="360" y2="360" stroke="#b9ab98" stroke-width="1"/>
+          <g text-anchor="end">
+            <text x="60" y="365">$0</text><text x="60" y="291.7">$1,000</text><text x="60" y="218.3">$2,000</text>
+            <text x="60" y="145">$3,000</text><text x="60" y="71.7">$4,000</text>
+          </g>
+          <g text-anchor="middle">
+            <text x="70" y="384">1970</text><text x="173.9" y="384">1980</text><text x="277.7" y="384">1990</text>
+            <text x="381.6" y="384">2000</text><text x="485.5" y="384">2010</text><text x="589.4" y="384">2020</text>
+          </g>
+        </g>
+        <path d="M70.0,357.4 L121.9,348.2 L173.9,314.9 L225.8,336.8 L277.7,331.8 L329.7,331.8 L381.6,339.5 L433.6,327.4 L485.5,270.2 L537.4,274.9 L589.4,230.2 L641.3,108.3 L660.0,66.7" fill="none" stroke="#b07a12" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+        <g fill="#b07a12" stroke="#fff" stroke-width="2">
+          <circle cx="70" cy="357.4" r="5"><title>1970년 $36</title></circle>
+          <circle cx="173.9" cy="314.9" r="5"><title>1980년 $615</title></circle>
+          <circle cx="381.6" cy="339.5" r="5"><title>2000년 $279</title></circle>
+          <circle cx="485.5" cy="270.2" r="5"><title>2010년 $1,225</title></circle>
+          <circle cx="589.4" cy="230.2" r="5"><title>2020년 $1,770</title></circle>
+          <circle cx="641.3" cy="108.3" r="5"><title>2025년 $3,432</title></circle>
+          <circle cx="660" cy="66.7" r="6"><title>2026년 10월 약 $4,000</title></circle>
+        </g>
+        <g font-size="15" font-weight="700" fill="#2b2320">
+          <text x="80" y="342">$36</text>
+          <text x="183.9" y="304">$615</text>
+          <text x="495.5" y="258">$1,225</text>
+          <text x="599.4" y="222" text-anchor="end" dx="-12">$1,770</text>
+          <text x="631.3" y="113" text-anchor="end">$3,432</text>
+          <text x="650" y="48" text-anchor="end">약 $4,000</text>
+        </g>
+        <text x="80" y="278" font-size="13" fill="#6b5f58">1971년 달러-금 교환 중단 이후</text>
+      </svg>
+    </div>
+    <div class="stack">
+      <div class="card" style="padding:14px 20px; gap:4px">
+        <p class="muted" style="font-size:18px">지구상 금의 총량</p>
+        <p style="font-size:22px">1970년 약 9만 톤 → 2025년 약 22만 톤<br><b class="hl-blue">약 2.4배</b></p>
+      </div>
+      <div class="card" style="padding:14px 20px; gap:4px; border-color: var(--red)">
+        <p class="muted" style="font-size:18px">금 1온스의 가격</p>
+        <p style="font-size:22px">1970년 36달러 → 2026년 약 4,000달러<br><b class="hl-red">약 110배</b></p>
+      </div>
+      <p style="font-size:20px; line-height:1.55">금은 캐낸 만큼만 조금씩 늘어날 뿐, 전체 양은 크게 변하지 않았다.<br>그보다 <b>화폐의 가치가 훨씬 급격히 떨어졌고</b>, 우리는 이것을 <span class="mark">물가 상승</span>으로 체감한다.</p>
+    </div>
+  </div>
+  <p class="muted" style="font-size:15px">자료: LBMA 연평균 금 가격(2026년은 10월 시세), World Gold Council 지상 금 보유량(2025년 말 약 21.99만 톤). 1970년 총량은 이후 채굴량으로 거슬러 계산한 추정치</p>
+</section>
+
+<!-- 3. 두려워하는 이유 -->
+<section class="slide">
+  <h2><span class="hl-red">주식 투자를 두려워 하는 이유</span></h2>
+  <div class="rows layout">
+    <div class="row"><div class="num">1</div><div><b>가격 변동성의 압박</b><span>하루에도 수차례 오르내려 불안감이 커진다.</span></div></div>
+    <div class="row"><div class="num">2</div><div><b>조급함과 하락 공포</b><span>단기간 수익을 기대하다가 조금만 떨어져도 실망하고 겁난다. 하락하면 곧바로 ‘잃었다’는 생각이 든다.</span></div></div>
+    <div class="row"><div class="num">3</div><div><b>지식 부족, 정보 과잉</b><span>경제 용어는 어렵고, 뉴스·유튜브 등 정보가 너무 많아 혼란스럽다.</span></div></div>
+    <div class="row"><div class="num">4</div><div><b>부정적 사례의 확대 인식</b><span>실패 이야기는 크게 들리고, 성공은 잘 보이지 않는다.</span></div></div>
+    <div class="row"><div class="num">5</div><div><b>주변의 성공 사례 부재</b><span>실제로 성공한 투자자를 보지 못해 더 위험하게 느껴진다</span></div></div>
+  </div>
+</section>
+
+<!-- 3-1. 진짜 두려운 이유: 원금 손실 -->
+<section class="slide" style="gap:22px">
+  <p class="kicker">진짜 두려운 이유</p>
+  <h2>결국 우리가 두려운 것은 <span class="hl-red">원금 손실</span>이다</h2>
+  <p class="lead" style="font-size:24px">워런 버핏의 투자 2원칙</p>
+  <div class="cards c2 layout">
+    <div class="card" style="padding:22px 28px">
+      <p class="muted" style="font-size:20px; font-weight:700">원칙 1</p>
+      <p style="font-size:34px; font-weight:800; line-height:1.3">돈을 잃지 않는다.</p>
+      <p class="muted" style="font-size:18px">Rule No. 1: Never lose money.</p>
+    </div>
+    <div class="card" style="padding:22px 28px">
+      <p class="muted" style="font-size:20px; font-weight:700">원칙 2</p>
+      <p style="font-size:34px; font-weight:800; line-height:1.3">첫 번째 원칙을 잊지 않는다.</p>
+      <p class="muted" style="font-size:18px">Rule No. 2: Never forget rule No. 1.</p>
+    </div>
+  </div>
+  <p class="big-statement" style="font-size:40px; text-align:center; margin-top:16px">과연 주식 투자를 하면서<br><span class="mark">돈을 잃지 않을 수</span> 있을까?</p>
+</section>
+
+<!-- 4. 두려움의 정체 -->
+<section class="slide center">
+  <p class="big-statement"><span class="hl-red">단기적인</span> 성공의 불확실성과<br><span class="mark">실패의 공포</span>에서 온다.</p>
+  <p class="lead muted" style="margin-top:28px">누군가는 주식 투자로 자산을 키워가는데,</p>
+  <h3 style="font-size:36px">공포 때문에 안 할 것인가?</h3>
+</section>
+
+<!-- 5. 위험한 진짜 이유 -->
+<section class="slide">
+  <h2><span class="hl-red">주식 투자가 위험한 진짜 이유</span></h2>
+  <div class="rows layout">
+    <div class="row"><div class="num">1</div><div><b>비싸게 사서 싸게 팔면 손해</b><span>→ 가격 변동이 큰 것은 위험의 본질이 아님.</span></div></div>
+    <div class="row"><div class="num">2</div><div><b>몰빵 / 단타 투자로 예상할 수 없는 확률에 투자</b><span>→ 한 종목에 큰 금액을 걸거나 단기 차익만 노리면 리스크 큼.</span></div></div>
+    <div class="row"><div class="num">3</div><div><b>공포와 욕심에 의한 감정 투자에 쉽게 휘둘림</b></div></div>
+    <div class="row"><div class="num">4</div><div><b>정보 부족, 잘못된 정보 과다 노출</b><span>→ 기업 분석, 시장 흐름 이해 없이 투자하면 실패 확률↑<br>→ 유튜브, 커뮤니티 등에서 떠도는 ‘루머’나 ‘급등주’에 휘말림</span></div></div>
+    <div class="row"><div class="num">5</div><div><b>투자가 아닌 투기로 인식</b></div></div>
+  </div>
+</section>
+
+<!-- 6. 즉 -->
+<section class="slide center">
+  <p class="big-statement">즉, 주식 자체가 위험한 것이 아니라<br>‘<span class="hl-red">잘못된 투자 방식</span>’이 위험한 것!</p>
+  <p class="quote" style="margin-top:40px; font-size:32px; text-align:left">잘못된 투자방식을 모두 제거하면 <span class="hl-red">안전하다.</span></p>
+</section>
+
+<!-- 7. 문제 → 해결 -->
+<section class="slide">
+  <h2>잘못된 투자방식을 제거하는 방법</h2>
+  <div class="flow">
+    <div class="card"><p class="muted">문제 1. 비싸게 사서 싸게 파는 위험<br>문제 2. 몰빵 / 단타 투자의 위험</p></div>
+    <div class="arrow">→</div>
+    <div class="card"><strong>① 장기 우상향에 투자</strong></div>
+  </div>
+  <div class="flow">
+    <div class="card"><p class="muted">문제 3. 공포와 욕심에 의한 감정적 투자</p></div>
+    <div class="arrow">→</div>
+    <div class="card"><strong>② 감정을 통제</strong></div>
+  </div>
+  <p class="solution">해결책. 올바른 마인드와 행동</p>
+  <div class="flow">
+    <div class="card"><p class="muted">문제 4. 정보 부족, 잘못된 정보 과다노출</p></div>
+    <div class="arrow">→</div>
+    <div class="card"><strong>③ 정확한 정보를 찾을 수 있을까?<br>오히려, 정보가 필요없는 투자!!</strong></div>
+  </div>
+  <p class="solution" style="background:var(--ink)">해결책. 올바른 마인드와 행동만으로 부족, 그러면?</p>
+</section>
+
+<!-- 8. 핵심 -->
+<section class="slide center">
+  <p class="kicker" style="align-self:center">건강한 주식 투자 핵심 ⭐️⭐️⭐️⭐️⭐️</p>
+  <p class="lead">이 모든것을 해결해주는 건강한 주식 투자 핵심</p>
+  <p class="big-statement" style="font-size:54px"><span class="hl-blue">장기 우상향 하는 우량 주식자산,<br>미국종합주가지수 ETF</span>를<br>사 모으는 것!</p>
+</section>
+
+<!-- 9. Part 2 -->
+<section class="slide section">
+  <div class="bg"></div>
+  <p class="part">Part 2</p>
+  <h2>왜 미국 주식인가?</h2>
+  <p class="sub">장기 우상향 하는 자산, 미국 종합주가지수 ETF</p>
+</section>
+
+<!-- 10. 시가총액 비교 -->
+<section class="slide" style="gap:18px">
+  <p class="kicker">미국은 기축통화 패권 국가</p>
+  <h2>미국 1위 기업 vs 한국 주식시장 시가총액 비교</h2>
+  <p class="muted" style="font-size:20px; margin-top:-8px">미국 기업 2026년 11월 초 · 한국 시장 2026년 10월 22일 종가 기준</p>
+  <table class="tbl">
+    <tr><th>구분</th><th class="r">시가총액</th></tr>
+    <tr class="em"><td><b>미국 1위 기업</b>: Apple</td><td class="r"><b>약 5.06조 달러</b></td></tr>
+    <tr><td><b>미국 2위 기업</b>: Nvidia</td><td class="r"><b>약 4.08조 달러</b></td></tr>
+    <tr><td><b>미국 3위 기업</b>: Microsoft</td><td class="r"><b>약 3.96조 달러</b></td></tr>
+    <tr><td><b>한국 주식시장 전체</b> (코스피+코스닥)</td><td class="r"><b>약 4,983조 원 (약 3.4조 달러)</b></td></tr>
+  </table>
+  <ul class="bullets">
+    <li>미국 1위 기업 하나의 가치가 <b>한국 주식시장 전체의 약 1.5배</b></li>
+    <li>미국 상위 3개 기업만 합쳐도 약 13조 달러, <b>한국 시장 전체의 약 4배</b></li>
+  </ul>
+  <p class="muted" style="font-size:15px">1·2위는 자주 바뀐다(2026년 들어 Nvidia와 Apple이 여러 번 순위를 맞바꿈). 환율 약 1,470원 기준</p>
+</section>
+
+<!-- 10-0. 코스톨라니의 투자자 구분 -->
+<section class="slide" style="gap:14px">
+  <p class="kicker">앙드레 코스톨라니의 투자자 구분</p>
+  <h2>투자자는 <span class="hl-blue">장기투자자</span>와 <span class="hl-red">순종투자자</span>로 나뉜다</h2>
+  <div class="layout" style="display:grid; grid-template-columns:auto 1fr; gap:36px; align-items:center">
+    <img src="img/kostolany-book.jpg" alt="《돈, 뜨겁게 사랑하고 차갑게 다루어라》 표지" style="height:420px; border-radius:6px; box-shadow:0 10px 24px rgba(60,40,20,.25)">
+    <div style="display:flex; flex-direction:column; gap:12px">
+      <p class="muted" style="font-size:19px">《돈, 뜨겁게 사랑하고 차갑게 다루어라》 앙드레 코스톨라니 | 미래의창</p>
+      <div class="card" style="padding:14px 24px">
+        <p style="font-size:24px; font-weight:800" class="hl-blue">장기투자자</p>
+        <p style="font-size:20px; line-height:1.5">좋은 주식을 사서 <b>오랫동안 묻어 두는</b> 사람.<br>그날그날 주가에 흔들리지 않고, 시간이 돈을 불려 주기를 기다린다.</p>
+      </div>
+      <div class="card" style="padding:14px 24px">
+        <p style="font-size:24px; font-weight:800"><span class="hl-red">순종투자자</span> <span class="muted" style="font-size:19px; font-weight:600">· 중장기 전략가</span></p>
+        <p style="font-size:20px; line-height:1.5">장기투자자와 단기투자자 <b>사이 어딘가</b>에 있는 사람.<br>뉴스나 그날그날의 등락에 반응하지 않고, <b>큰 추세</b>를 따라간다.<br><span class="muted">예) 반도체가 크게 떨어졌을 때, 하락장인지 상승장인지 흐름을 본다.</span></p>
+      </div>
+      <div class="callout">
+        <p style="font-size:20px; line-height:1.5">우리 강의에서는 <b>장기투자자</b>로 시작하기를 추천한다.<br>그 뒤로 계속 장기투자자로 갈지, 순종투자자가 될지는<br><span class="mark">각자의 사정에 맞게</span> 정하면 된다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10-1. 큰 시장이 장기투자에 좋은 이유 -->
+<section class="slide">
+  <p class="kicker">시장의 크기</p>
+  <h2>시장이 크면 <span class="hl-blue">장기투자하기 좋다</span></h2>
+  <div class="rows layout">
+    <div class="row"><div class="num">1</div><div><b>시장을 마음대로 흔들기 어렵다</b><span>‘외인’, ‘세력’이라고 불리는 집단이 큰돈을 넣고 빼도, 시장이 워낙 커서 가격을 좌지우지하기 어렵다.</span></div></div>
+    <div class="row"><div class="num">2</div><div><b>자본주의의 근원지</b><span>미국은 자본주의가 꽃핀 나라다. 1792년 뉴욕 월가에서 시작된 주식시장은 역사가 길고, 제도와 규칙이 체계적이다.</span></div></div>
+    <div class="row"><div class="num">3</div><div><b>그래서 오래 들고 갈 수 있다</b><span>작전·교란에 덜 흔들리고 규칙이 탄탄한 시장일수록, 마음 편히 장기 우상향에 올라탈 수 있다.</span></div></div>
+  </div>
+</section>
+
+<!-- 10-2. 결국 사람이다 -->
+<section class="slide" style="gap:20px">
+  <p class="kicker">투자할 때 주의 깊게 봐야 할 것</p>
+  <h2>결국 주가를 올리는 것은 <span class="hl-red">사람</span>이다</h2>
+  <div class="flow" style="grid-template-columns: 1fr 50px 1fr 50px 1fr">
+    <div class="card"><strong>기술 · 펀더멘털</strong><p class="muted">좋은 기술, 좋은 실적만으로<br>주가가 오르지는 않는다.</p></div>
+    <div class="arrow">→</div>
+    <div class="card"><strong>사고파는 사람</strong><p class="muted">누군가 <b>더 높은 가격</b>을<br>불러야 주가가 오른다.</p></div>
+    <div class="arrow">→</div>
+    <div class="card" style="border-color: var(--red)"><strong>사람이 향하는 곳</strong><p class="muted">사람과 돈이 어디로<br>몰리는지 보면 된다.</p></div>
+  </div>
+  <div class="callout">
+    <p style="font-size:25px; line-height:1.6">미국은 여전히 전 세계 많은 사람들이 <b>선망하고, 가고 싶어 하는 나라</b>다.<br>사람과 인재, 돈을 끌어당기는 이 <span class="mark">강력한 인적 끌어당김</span>은<br>장기적 관점으로 투자하기에 좋은 이유가 된다.</p>
+  </div>
+</section>
+
+<!-- 11. Part 3 -->
+<section class="slide section">
+  <div class="bg"></div>
+  <p class="part">Part 3</p>
+  <h2>미국 ETF 제대로 이해하기</h2>
+  <p class="sub">우리가 선택할 ETF는 주식을 쉽고 안전하게 해주는 도구</p>
+</section>
+
+<!-- 12. ETF란 -->
+<section class="slide">
+  <h2>ETF란?</h2>
+  <p class="quote">Exchange Traded Fund <span class="muted">(상장지수펀드)</span></p>
+  <ul class="bullets" style="margin-top:20px; gap:22px; font-size:30px">
+    <li><b>‘지수를 추종하는 펀드’를 주식처럼 거래할 수 있게 만든 상품</b></li>
+    <li>지수를 <b>거의 똑같이 따라가도록</b> 설계됨<br><span class="muted">예: S&amp;P500, 나스닥100 등 특정 지수나 테마를 따라감</span></li>
+  </ul>
+  <div class="cards c2 layout" style="margin-top:auto">
+    <div class="card" style="padding:16px 22px; gap:6px">
+      <h3>S&amp;P500</h3>
+      <p>미국을 대표하는 <b>대형 기업 약 500개</b>를 묶은 지수.<br><span class="muted">기업 크기(시가총액)가 클수록 비중이 크다. 미국 시장 전체의 흐름을 보여준다.</span></p>
+    </div>
+    <div class="card" style="padding:16px 22px; gap:6px">
+      <h3>나스닥 <span class="muted" style="font-size:20px">(나스닥100)</span></h3>
+      <p>기술 기업이 많이 모인 <b>나스닥 거래소</b>의 지수.<br><span class="muted">나스닥100은 그중 금융사를 뺀 대형 기업 100개. 기술·성장주 중심이다.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- 12-1. 지수란 (소비자물가지수 예) -->
+<section class="slide" style="gap:18px">
+  <p class="kicker">ETF가 따라가는 ‘지수’란?</p>
+  <h2>수많은 가격을 <span class="hl-blue">하나의 숫자</span>로</h2>
+  <div class="two layout" style="grid-template-columns: 1.15fr 1fr; align-items: stretch">
+    <table class="tbl small">
+      <tr><th>장바구니 <span class="muted">(가상의 예)</span></th><th class="r">기준 해</th><th class="r">올해</th></tr>
+      <tr><td>라면 10봉</td><td class="r">8,000원</td><td class="r">9,500원</td></tr>
+      <tr><td>버스 20번</td><td class="r">24,000원</td><td class="r">30,000원</td></tr>
+      <tr><td>빅맥 4개</td><td class="r">18,000원</td><td class="r">22,800원</td></tr>
+      <tr><td>휴대폰 요금 한 달</td><td class="r">50,000원</td><td class="r">52,700원</td></tr>
+      <tr class="em"><td><b>장바구니 합계</b></td><td class="r"><b>100,000원</b></td><td class="r"><b>115,000원</b></td></tr>
+      <tr class="em"><td><b>소비자물가지수</b></td><td class="r"><b>100</b></td><td class="r"><b class="hl-red">115</b></td></tr>
+    </table>
+    <div class="stack">
+      <div class="card" style="padding:16px 22px; gap:6px">
+        <h3>소비자물가지수 계산법</h3>
+        <p>사람들이 자주 사는 물건을 장바구니에 담고, <b>기준 해의 값을 100</b>으로 정한다. 같은 장바구니가 올해 얼마인지 비교하면 끝.</p>
+      </div>
+      <div class="card" style="padding:16px 22px; gap:6px">
+        <p>100 → 115: <b>“물가가 15% 올랐다”</b><br><span class="muted">품목 하나하나를 볼 필요 없이 한 숫자로 안다.</span></p>
+      </div>
+    </div>
+  </div>
+  <div class="callout">
+    <p style="font-size:24px; line-height:1.55">이렇게 <b>하나의 숫자로 전체 그림을 볼 수 있게 만든 것이 지수</b>다.<br>주가지수도 같다. S&amp;P500은 기업 500개의 주가를 묶어 <span class="mark">미국 시장 전체를 한 숫자로</span> 보여준다.</p>
+  </div>
+</section>
+
+<!-- 13. 괴리율 -->
+<section class="slide">
+  <h2>ETF 수익률과 괴리율</h2>
+  <div class="callout">
+    <ul class="bullets">
+      <li>ETF·인덱스펀드 = 지수 수익률 추종 → 지수 +2% = ETF도 약 +2%</li>
+      <li>지수 구성 종목·비중 자동 반영</li>
+      <li>ETF는 실시간 거래 → 시장가격과 NAV 차이 발생 가능 → 이를 ‘괴리율’이라고 함</li>
+    </ul>
+  </div>
+  <div class="cards c3 layout">
+    <div class="card"><h3>괴리율</h3><p>ETF 시장가 ↔ 순자산가치(NAV) 차이</p></div>
+    <div class="card"><h3>고평가 <span class="muted" style="font-size:18px">시장가 &gt; NAV</span></h3><p>AP(지정참가회사)가 ETF 추가 발행·공급 → 가격 하락 → 괴리율 축소</p></div>
+    <div class="card"><h3>저평가 <span class="muted" style="font-size:18px">시장가 &lt; NAV</span></h3><p>AP가 ETF 매수·해지 후 환매 → 가격 상승 → 괴리율 축소</p></div>
+  </div>
+  <ul class="bullets">
+    <li>차익거래 구조 덕분에 ETF 가격은 지수와 유사하게 유지</li>
+    <li><b>핵심: 유동성 높은 ETF 선택 중요</b></li>
+  </ul>
+</section>
+
+<!-- 14. ETF 주요 특징 (1~3) -->
+<section class="slide">
+  <h2>ETF의 주요 특징 <span class="muted" style="font-size:28px">1 / 2</span></h2>
+  <div class="cards c3 layout">
+    <div class="card">
+      <h3>1. 지수 추종</h3>
+      <ul>
+        <li><span class="tag pro">장점</span>시장 평균(S&amp;P500, 나스닥100 지수 등) 수익률 확보</li>
+        <li>종목 분석 없이도 안정적인 수익 가능 → <b>초보자에게 적합</b></li>
+        <li><span class="tag con">단점</span>급등주처럼 <b>초과 수익 내기 어려움</b></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>2. 분산 투자</h3>
+      <ul>
+        <li><span class="tag pro">장점</span>ETF 하나에 수십~수백 종목 포함 → <b>리스크 분산</b></li>
+        <li>특정 기업 부실에도 전체 자산 영향 작음</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>3. 소액 투자 가능</h3>
+      <ul>
+        <li><span class="tag pro">장점</span><b>한 주 단위로 소액 투자 가능</b> (몇 천 원~수만 원)</li>
+        <li>월급으로 <b>자동 적립식 투자</b>에 유리</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 15. ETF 주요 특징 (4~5) -->
+<section class="slide">
+  <h2>ETF의 주요 특징 <span class="muted" style="font-size:28px">2 / 2</span></h2>
+  <div class="cards c2 layout">
+    <div class="card">
+      <h3>4. 운용사 관리 &amp; 수수료 존재</h3>
+      <ul>
+        <li><span class="tag pro">장점</span>전문가가 포트폴리오 구성 및 리밸런싱 자동 관리</li>
+        <li>투자자가 기업 분석에 신경 쓸 필요 없음</li>
+        <li><span class="tag con">단점</span>소액이지만 <b>운용 보수(0.03~0.5%) 발생</b></li>
+        <li>장기적으로는 수익률에 복리 영향 가능성 있음</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>5. 유동성 낮은 ETF 주의</h3>
+      <ul>
+        <li><span class="tag con">단점</span>거래량 적은 ETF는 매매가 원활하지 않을 수 있음</li>
+        <li><b>유명하고 거래 많은 ETF 선택이 중요</b></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 15-1. 지수 종목 교체 -->
+<section class="slide" style="gap:18px">
+  <p class="kicker">지수는 고정되어 있지 않다</p>
+  <h2>기준에 맞지 않는 종목은 <span class="hl-red">빼고</span>, 새 종목을 <span class="hl-blue">넣는다</span></h2>
+  <p class="lead" style="font-size:22px">지수마다 편입 기준(기업 크기, 거래량, 수익성 등)이 있어서 정기적으로, 또는 필요할 때 종목을 바꾼다.<br>ETF는 지수를 따라가므로 <b>내가 아무것도 하지 않아도 자동으로 함께 바뀐다.</b></p>
+  <table class="tbl small">
+    <tr><th style="width:110px">시기</th><th style="width:200px">지수</th><th>빠진 종목 → 들어온 종목</th><th>이유</th></tr>
+    <tr><td>2024.11</td><td>다우존스</td><td><b>인텔 → 엔비디아</b></td><td>반도체 산업의 주도권 변화</td></tr>
+    <tr><td>2026.06</td><td>다우존스</td><td><b>버라이즌 → 알파벳(구글)</b></td><td>주가가 낮아 지수 비중이 미미, AI·디지털 산업 반영</td></tr>
+    <tr class="em"><td>2026.09</td><td>S&amp;P100<br><span class="muted" style="font-size:14px">S&amp;P500 중 상위 100개</span></td><td><b>나이키 → 팔로알토 네트웍스</b></td><td>주가가 고점 대비 70% 넘게 떨어져 기업 크기가 줄어듦<br><span class="muted">(S&amp;P500·다우존스에는 아직 남아 있음)</span></td></tr>
+  </table>
+  <div class="callout">
+    <p style="font-size:23px; line-height:1.55">지수는 약해진 기업을 내보내고 성장하는 기업을 들인다.<br>→ 지수에 투자하면 <span class="mark">살아남아 커지는 기업</span>에 자동으로 갈아타며 투자하게 된다.</p>
+  </div>
+</section>
+
+<!-- 15-2. 패시브 vs 액티브 ETF -->
+<section class="slide" style="gap:18px">
+  <p class="kicker">ETF에도 종류가 있다</p>
+  <h2>패시브 ETF vs 액티브 ETF</h2>
+  <div class="cards c2 layout">
+    <div class="card" style="border-color: var(--blue)">
+      <h3>패시브 ETF <span class="muted" style="font-size:19px">(우리가 보통 말하는 ETF)</span></h3>
+      <ul>
+        <li>지수를 <b>그대로 따라간다</b>. 사람의 판단이 거의 없다.</li>
+        <li>수익률 ≈ 시장 평균</li>
+        <li><span class="tag pro">장점</span>보수가 매우 낮다 <span class="muted">(VOO 연 0.03%)</span></li>
+        <li class="muted">예: SPY, VOO, QQQ</li>
+      </ul>
+    </div>
+    <div class="card" style="border-color: var(--red)">
+      <h3>액티브 ETF</h3>
+      <ul>
+        <li>운용역(펀드매니저)이 <b>직접 종목과 비중을 고른다</b>.</li>
+        <li>목표: 지수보다 높은 수익</li>
+        <li><span class="tag con">단점</span>보수가 높고 <span class="muted">(ARKK 연 0.75%)</span>, 매니저 판단에 따라 <b>지수보다 못할 수 있다</b>.</li>
+        <li class="muted">예: ARKK(혁신 성장주), JEPI(배당 + 옵션 전략)</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout">
+    <p style="font-size:23px; line-height:1.55">S&amp;P의 SPIVA 보고서에 따르면, 15년 이상 길게 보면 <b>미국 대형주 액티브 펀드의 약 90%가 S&amp;P500보다 못했다.</b><br>→ 오래 들고 갈 투자라면 <span class="mark">낮은 보수의 패시브 ETF</span>가 기본이다.</p>
+  </div>
+</section>
+
+<!-- 16. 군인 ETF 추천 -->
+<section class="slide center">
+  <h2>군인<span class="muted">(개인투자자)</span> ETF 투자 추천!</h2>
+  <ul class="bullets checks" style="text-align:left; margin-top:24px; gap:20px">
+    <li style="font-size:30px"><b>개별 종목 분석이 필요 없음.</b></li>
+    <li style="font-size:30px">소액으로 <b>분산 투자 가능</b></li>
+    <li style="font-size:30px">바쁜 군 복무 중에도 <b>꾸준히 투자 가능</b></li>
+    <li style="font-size:30px"><b>장기적으로 안정적인 수익률 가능</b></li>
+  </ul>
+</section>
+
+<!-- 17. 3대 지수 ETF -->
+<section class="slide">
+  <h2>🇺🇸 미국 대표 3대 지수추종 ETF</h2>
+  <table class="tbl" style="font-size:19px">
+    <tr><th style="width:150px">지수</th><th style="width:240px">구성</th><th>특징</th><th style="width:170px">대표 ETF</th></tr>
+    <tr><td><b>S&amp;P500</b></td><td>미국 상위 500대 기업</td><td>미국 전체 시장 흐름 대표,<br>가장 많이 쓰이는 벤치마크 지수</td><td><b>SPY, IVV, VOO, SPYM</b></td></tr>
+    <tr><td><b>나스닥100</b></td><td>나스닥 상장 비금융 대형주 100개</td><td>애플, 테슬라, 마이크로소프트 등 기술주 중심<br>성장주 비중 높고 변동성 큼</td><td><b>QQQ, QQQM</b></td></tr>
+    <tr><td><b>다우존스</b></td><td>미국 30개 대형 우량주</td><td>미국 산업 대표주 30개에 집중<br>→ 안정성과 배당 중심</td><td><b>DIA, SCHD</b></td></tr>
+  </table>
+  <ul class="bullets" style="gap:8px">
+    <li style="font-size:21px"><b>처음엔 S&amp;P500</b> ETF가 가장 안정적이고 무난</li>
+    <li style="font-size:21px"><b>성장성</b>을 노리고 싶다면 나스닥100</li>
+    <li style="font-size:21px"><b>안정성과 배당 위주</b>라면 다우지수도 고려 <span class="muted">(안전한 월급있는 현역은 비추)</span></li>
+  </ul>
+</section>
+
+<!-- 17-1. 그래서 뭘 해야 하나 -->
+<section class="slide" style="gap:18px">
+  <p class="kicker">20년 전에 사 두었다면?</p>
+  <h2>그래서 뭘 해야 하나?</h2>
+  <p class="lead" style="font-size:22px">2006년 11월에 <b>1,000만 원어치</b> 사서 배당을 모두 재투자하며 그냥 들고만 있었다면, 2026년 11월 지금은</p>
+  <div class="cards c3 layout">
+    <div class="card stat" style="gap:4px">
+      <p class="muted" style="font-size:19px"><b style="color:var(--ink)">S&amp;P500</b> · SPY</p>
+      <p class="v">7.8배</p>
+      <p style="font-size:22px">약 <b>7,800만 원</b></p>
+      <p class="muted" style="font-size:16px">연평균 약 10.8% · 배당 빼면 5.4배</p>
+    </div>
+    <div class="card stat" style="gap:4px; border-color: var(--red)">
+      <p class="muted" style="font-size:19px"><b style="color:var(--ink)">나스닥100</b> · QQQ</p>
+      <p class="v">18.4배</p>
+      <p style="font-size:22px">약 <b>1억 8,400만 원</b></p>
+      <p class="muted" style="font-size:16px">연평균 약 15.7% · 배당 빼면 15.7배</p>
+    </div>
+    <div class="card stat" style="gap:4px">
+      <p class="muted" style="font-size:19px"><b style="color:var(--ink)">다우존스</b> · DIA</p>
+      <p class="v">6.7배</p>
+      <p style="font-size:22px">약 <b>6,700만 원</b></p>
+      <p class="muted" style="font-size:16px">연평균 약 10.0% · 배당 빼면 4.3배</p>
+    </div>
+  </div>
+  <div class="callout" style="display:flex; align-items:center; justify-content:space-between; gap:24px">
+    <p style="font-size:21px; line-height:1.55">그 사이 2008년 금융위기, 2020년 코로나 폭락, 2022년 하락장이 모두 있었다.<br>어느 지수를 골랐든, <b>사서 들고만 있었다면</b> 돈은 몇 배로 불어났다.</p>
+    <p class="big-statement" style="font-size:44px; white-space:nowrap">뭐든 했으면 <span class="hl-red">됐다.</span></p>
+  </div>
+  <p class="muted" style="font-size:15px">자료: Yahoo Finance 종가(2006.11.10 → 2026.11.10), 배당은 배당락일 종가로 재투자. 달러 기준 계산이며 환율·세금·수수료는 반영하지 않음</p>
+</section>
+
+<!-- 18. SPY 차트 -->
+<section class="slide" style="padding-top:44px">
+  <h2>S&amp;P500 지수 추종 ETF</h2>
+  <figure class="figure grow" style="min-height:0"><img src="img/spy-chart.jpg" alt="SPY 2015~2025 월봉 차트: 22년 고점~24년 고점 2.8년 동안 +26%, 연 평균 9.28% 상승" style="max-height:560px"></figure>
+</section>
+
+<!-- 19. 하락 데이터 -->
+<section class="slide">
+  <h2>S&amp;P500 최근 10년치 하락 데이터</h2>
+  <table class="tbl compact" style="font-size:20px">
+    <tr><th>기간</th><th class="r">하락 폭</th><th class="r">하락 기간</th><th class="r">전고점 회복 기간</th></tr>
+    <tr><td><b>2015.08–2016.02</b></td><td class="r">약 –12%</td><td class="r">약 6개월</td><td class="r">약 6개월</td></tr>
+    <tr><td><b>2018.01–2018.02</b></td><td class="r">약 –10%</td><td class="r">약 1개월</td><td class="r">약 12개월</td></tr>
+    <tr><td><b>2018.10–2018.12</b></td><td class="r">약 –12%</td><td class="r">약 2개월</td><td class="r">약 4개월</td></tr>
+    <tr><td><b>2020.02–2020.03</b></td><td class="r">약 –33%</td><td class="r">약 1개월</td><td class="r">약 6개월</td></tr>
+    <tr class="em"><td><b>2022.01–2022.10</b></td><td class="r">약 –25%</td><td class="r hl-red">약 9개월</td><td class="r hl-red">약 12~18개월</td></tr>
+    <tr><td><b>2024.06</b></td><td class="r">약 –5~6%</td><td class="r">약 1개월</td><td class="r">약 2~3개월</td></tr>
+    <tr><td><b>2024.10</b></td><td class="r">약 –5~6%</td><td class="r">약 1개월</td><td class="r">약 2~3개월</td></tr>
+    <tr><td><b>2025.02–04</b></td><td class="r"><b>약 –18%</b></td><td class="r"><b>약 2개월</b></td><td class="r"><b>약 2.5~3개월</b></td></tr>
+  </table>
+</section>
+
+<!-- 20. 3년 장기 수익률 -->
+<section class="slide" style="padding-top:48px; gap:16px">
+  <h2 style="font-size:38px">S&amp;P500 최소 3년 이상 장기 투자하면, <span class="hl-red">연평균 10% 이상</span></h2>
+  <table class="tbl compact">
+    <tr><th>연도</th><th class="r">연간 수익률 (%)</th><th class="r">3년간 연평균 수익률 (%)</th><th class="c">10% 이상 여부</th></tr>
+    <tr><td>2015</td><td class="r">+1.38</td><td class="r">—</td><td class="c">—</td></tr>
+    <tr><td>2016</td><td class="r">+11.96</td><td class="r">—</td><td class="c">—</td></tr>
+    <tr><td>2017</td><td class="r">+21.83</td><td class="r"><b>11.06</b> (2015~17)</td><td class="c">✔️</td></tr>
+    <tr><td>2018</td><td class="r">–4.38</td><td class="r"><b>9.80</b> (2016~18)</td><td class="c">❌</td></tr>
+    <tr><td>2019</td><td class="r">+31.49</td><td class="r"><b>16.98</b> (2017~19)</td><td class="c">✔️</td></tr>
+    <tr><td>2020</td><td class="r">+18.40</td><td class="r"><b>15.17</b> (2018~20)</td><td class="c">✔️</td></tr>
+    <tr><td>2021</td><td class="r">+28.71</td><td class="r"><b>26.87</b> (2019~21)</td><td class="c">✔️</td></tr>
+    <tr><td>2022</td><td class="r">–18.11</td><td class="r"><b>9.67</b> (2020~22)</td><td class="c">❌</td></tr>
+    <tr><td>2023</td><td class="r">+26.29</td><td class="r"><b>12.96</b> (2021~23)</td><td class="c">✔️</td></tr>
+    <tr><td>2024</td><td class="r">+25.02 (예측)</td><td class="r"><b>11.73</b> (2022~24)</td><td class="c">✔️</td></tr>
+    <tr><td>2025</td><td class="r">+2.72 (6월 기준)</td><td class="r"><b>18.68</b> (2023~25)</td><td class="c">✔️</td></tr>
+  </table>
+</section>
+
+<!-- 20-1. ETF의 종류 -->
+<section class="slide" style="gap:16px">
+  <p class="kicker">ETF의 종류는 얼마나 될까?</p>
+  <h2>인간의 <span class="hl-blue">상상력의 한계</span>만큼</h2>
+  <div class="cards c3 layout">
+    <div class="card stat" style="padding:12px 18px; gap:2px"><p class="v" style="font-size:44px">약 5,600개</p><p class="l" style="font-size:18px; margin-top:0">미국에 상장된 ETF <span class="muted">(2026년 7월)</span></p></div>
+    <div class="card stat" style="padding:12px 18px; gap:2px"><p class="v" style="font-size:44px">약 17,000개</p><p class="l" style="font-size:18px; margin-top:0">전 세계 ETF <span class="muted">(2026년 5월)</span></p></div>
+    <div class="card stat" style="padding:12px 18px; gap:2px"><p class="v" style="font-size:44px">1,130개</p><p class="l" style="font-size:18px; margin-top:0">올해 미국 신규 출시 <span class="muted">(1~9월)</span></p></div>
+  </div>
+  <div class="two layout" style="grid-template-columns: 1fr 2.1fr; align-items: stretch">
+    <div class="card" style="padding:16px 22px; gap:8px">
+      <h3 style="font-size:22px">우리가 잘 아는 ETF</h3>
+      <ul style="gap:6px">
+        <li style="font-size:18px"><b>SPY</b> <span class="muted">S&amp;P500</span></li>
+        <li style="font-size:18px"><b>QQQ</b> <span class="muted">나스닥100</span></li>
+        <li style="font-size:18px"><b>GLD</b> <span class="muted">금</span></li>
+        <li style="font-size:18px"><b>IBIT</b> <span class="muted">비트코인</span></li>
+      </ul>
+    </div>
+    <div class="card" style="padding:16px 22px; gap:8px; border-color: var(--orange)">
+      <h3 style="font-size:22px">이런 ETF도 있다</h3>
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:6px 24px; font-size:17px; line-height:1.4">
+        <p style="font-size:17px"><b>JETS</b> <span class="muted">항공사·공항 등 항공 산업</span></p>
+        <p style="font-size:17px"><b>UFO</b> <span class="muted">위성·로켓 등 우주 산업</span></p>
+        <p style="font-size:17px"><b>PAWZ</b> <span class="muted">사료·동물병원 등 반려동물</span></p>
+        <p style="font-size:17px"><b>HERO</b> <span class="muted">비디오게임·e스포츠</span></p>
+        <p style="font-size:17px"><b>BETZ</b> <span class="muted">스포츠 베팅·온라인 카지노</span></p>
+        <p style="font-size:17px"><b>KRBN</b> <span class="muted">탄소배출권</span></p>
+        <p style="font-size:17px"><b>NANC</b> <span class="muted">미국 민주당 의원들의 주식 매매를 따라 투자</span></p>
+        <p style="font-size:17px"><b>BUZZ</b> <span class="muted">SNS·온라인에서 관심이 몰리는 종목</span></p>
+        <p style="font-size:17px"><b>TSLL</b> <span class="muted">테슬라 하루 수익률의 2배 (레버리지)</span></p>
+        <p style="font-size:17px"><b>SQQQ</b> <span class="muted">나스닥100 하루 수익률의 −3배 (인버스)</span></p>
+      </div>
+    </div>
+  </div>
+  <p class="muted" style="font-size:15px">레버리지·인버스 ETF는 ‘하루’ 수익률을 따라가도록 설계된 단기 매매용 상품이라, 오래 들고 있으면 지수와 크게 다른 결과가 날 수 있다.<br>자료: ETFGI(2026년 7월 미국, 5월 전 세계, 9월 신규 출시 집계)</p>
+</section>
+
+<!-- 21. ETF 목록 -->
+<section class="slide">
+  <h2>참고할 만한 ETF</h2>
+  <div class="cards c2 layout">
+    <div class="card"><ul>
+      <li><b>SPY, VOO, IVV, SPYM</b> <span class="muted">(S&amp;P500)</span></li>
+      <li><b>QQQ, QQQM, IQQ</b> <span class="muted">(나스닥100)</span></li>
+      <li><b>DIA</b> <span class="muted">(다우존스)</span></li>
+      <li><b>SPMO</b> <span class="muted">(모멘텀 점수가 가장 높은 S&amp;P500지수 약 100개 종목)</span></li>
+      <li><b>SCHD</b> <span class="muted">(다우존스, 배당성장주)</span></li>
+    </ul></div>
+    <div class="card"><ul>
+      <li><b>SOXX, SMH</b> <span class="muted">(반도체 지수)</span></li>
+      <li><b>FNGS</b> <span class="muted">(Magnity7 등 우량 10개 기업)</span></li>
+      <li><b>SCHG</b> <span class="muted">(다우존스 미국 대형 성장주 토탈 주식시장 지수, 약 200개 기업)</span></li>
+      <li><b>VYM</b> <span class="muted">(FTSE 고배당수익지수, 평균을 상회하는 배당을 지급하는 기업들의 보통주로 구성)</span></li>
+    </ul></div>
+  </div>
+  <div class="callout" style="margin-top:auto; padding:16px 26px">
+    <p style="font-size:21px; font-weight:700; margin-bottom:8px">이 ETF들을 고른 기준</p>
+    <div class="cards c3" style="gap:14px">
+      <p style="font-size:18px; line-height:1.5"><b>① 긴 운용 이력(트랙 레코드)</b><br><span class="muted">상승장과 하락장을 여러 번 거치며 성과가 검증되었다.</span></p>
+      <p style="font-size:18px; line-height:1.5"><b>② 큰 운용자산(AUM)</b><br><span class="muted">돈이 많이 모여 있어 상장폐지 위험이 낮고, 보수도 낮은 편이다.</span></p>
+      <p style="font-size:18px; line-height:1.5"><b>③ 높은 유동성</b><br><span class="muted">거래량이 많아 사고팔 때 호가 차이(스프레드)와 괴리율이 작다.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- 22. 오늘의 정리 -->
+<section class="slide">
+  <h2>오늘의 정리</h2>
+  <p class="quote">“주식은 위험한 것이 아니라,<br><span class="hl-red">제대로만 하면 가장 현실적인 자산 증식 수단</span>이다.”</p>
+  <ul class="bullets checks" style="margin-top:10px">
+    <li>단타, 몰빵, 정보 부족이 진짜 위험의 원인</li>
+    <li>장기 + 분산 + 전략적 투자 = 안전하고 실현 가능한 방식</li>
+    <li>S&amp;P500 같은 지수를 활용한 ETF 투자</li>
+    <li>세계적인 투자 대가들도 모두 장기 투자 지지</li>
+    <li>군인의 월급 구조는 장기 투자에 매우 적합</li>
+  </ul>
+</section>
+
+<!-- 23. 과제 -->
+<section class="slide">
+  <h2>이번주 과제</h2>
+  <div class="rows layout">
+    <a class="row" href="https://cafe.naver.com/f-e/cafes/31130546/menus/109?viewType=L" target="_blank" rel="noopener"><div class="num">1</div><div><b>내가 투자할 ETF 조사하고 선택한 이유를 정성껏 작성 바랍니다.</b><span>(필수, 카페 인증글 작성) <span class="go">카페 바로가기 ↗</span></span></div></a>
+    <div class="row"><div class="num">2</div><div><b>투자거장들의 책을 읽고 글쓰기</b><span>(선택, 마인드 셋)</span></div></div>
+  </div>
+  <div class="books layout grow">
+    <img src="img/book1.jpg" alt="추천 도서 표지">
+    <img src="img/book2.jpg" alt="추천 도서 표지">
+    <img src="img/book3.jpg" alt="워런 버핏 바이블 완결판 표지">
+  </div>
+</section>
+
+<!-- 24. 추천도서 -->
+<section class="slide" style="padding-top:44px; gap:14px">
+  <h2 style="font-size:34px">황상우 작가(드림주스 멘토)님의 추천도서 목록</h2>
+  <p class="muted" style="font-size:18px">→ 경제서적 100권 읽고 미국주식 장기투자하는 현역장교 투자자</p>
+  <div class="booklist card">
+    <div>《위대한 기업에 투자하라》 <em>필립 피셔 | 굿모닝 북스</em></div>
+    <div>《보수적인 투자자는 마음이 편하다》 <em>필립 피셔 | 굿모닝 북스</em></div>
+    <div>《월가의 영웅》 <em>피터 린치 | 국일증권경제연구소</em></div>
+    <div>《피터 린치의 투자 이야기》 <em>피터 린치 | 흐름출판</em></div>
+    <div>《피터 린치의 이기는 투자》 <em>피터 린치 | 흐름출판</em></div>
+    <div>《보도 섀퍼의 돈》 <em>보도 섀퍼 | 북플러스</em></div>
+    <div>《돈의 심리학》 <em>모건 하우절 | 인플루엔셜</em></div>
+    <div>《EBS, 자본주의》 <em>EBS 자본주의 제작팀 | 가나출판사</em></div>
+    <div>《부의 추월차선》 <em>엠제이 드마코 | 토트출판사</em></div>
+    <div>《댄 애리얼리 부의 감각》 <em>댄 애리얼리 | 청림출판</em></div>
+    <div>《이웃집 백만장자》 <em>토머스 J 스탠리 | 리드리드출판</em></div>
+    <div>《부자의 그릇》 <em>이즈미 마사토 | 다산북스</em></div>
+    <div>《부자의 언어》 <em>존 소포릭 | 윌북</em></div>
+    <div>《워런버핏 바이블》 <em>워런 버핏, 리처드 코너스 | 에프엔미디어</em></div>
+    <div>《찰리멍거 바이블》 <em>이건, 김재현 | 에프엔미디어</em></div>
+    <div>《부자 아빠 가난한 아빠》 <em>로버트 기요사키 | 민음인</em></div>
+    <div>《돈, 뜨겁게 사랑하고 차갑게 다루어라》 <em>앙드레 코스톨라니 | 미래의창</em></div>
+    <div>《월급쟁이 부자로 은퇴하라》 <em>너나위 | 알에이치코리아</em></div>
+    <div>《운명을 바꾸는 부동산 투자 수업》 <em>정태익 | 리더스북</em></div>
+    <div>《비겁한 돈》 <em>황현희, 제갈현열 | 한빛비즈</em></div>
+    <div>《주식시장의 17가지 미신》 <em>켄 피셔 | 페이지2북스</em></div>
+    <div>《돈의 속성》 <em>김승호 | 스노우폭스북스</em></div>
+    <div>《부의 본능》 <em>브라운스톤 | 토트출판사</em></div>
+    <div>《부의 인문학》 <em>브라운스톤 | 오픈마인드</em></div>
+    <div>《군인은 어떻게 부자가 될 수 있을까》 <em>Rich Bee | 드림벙커</em></div>
+    <div>《군인 월급으로 재테크 성공한 11명의 이야기》 <em>최원순 외 | 드림벙커</em></div>
+  </div>
+</section>
+
+<!-- 25. 마무리 -->
+<section class="slide section no-num">
+  <div class="bg"></div>
+  <h2>고생하셨습니다.</h2>
+</section>
+
+</div></div>
+<script src="../assets/deck.js"></script>
+<style>
+.mentor-btn{display:none;position:absolute;top:22px;right:28px;z-index:40;font-family:inherit;font-weight:700;font-size:18px;line-height:1;padding:12px 18px;border-radius:999px;border:0;background:var(--red-ink);color:#fff;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+body.editing .slide.active .mentor-btn{display:block}
+.mp-back{position:fixed;inset:0;z-index:1000;background:rgba(30,22,18,.45);display:none;align-items:center;justify-content:center;padding:16px}
+.mp-back.open{display:flex}
+.mp{background:#fffaf2;color:#2b2320;border-radius:18px;width:min(560px,100%);max-height:calc(100% - 16px);overflow:auto;padding:22px 24px;font:16px/1.5 "Pretendard Variable",Pretendard,system-ui,sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.mp h3{margin:0 0 4px;font-size:22px}
+.mp .note{margin:0 0 14px;color:#6b5f58;font-size:14px}
+.mp label{display:block;font-weight:700;font-size:14px;margin:12px 0 4px}
+.mp input[type=text],.mp textarea{width:100%;box-sizing:border-box;font-family:inherit;font-size:16px;line-height:1.45;padding:10px 12px;border:1px solid #d9ccb8;border-radius:10px;background:#fff;color:#2b2320}
+.mp textarea{min-height:72px;resize:vertical}
+.mp .photo{display:flex;gap:14px;align-items:center}
+.mp .photo img{width:72px;height:97px;object-fit:cover;border-radius:10px;border:1px solid #eadfcd;background:#fff}
+.mp .mp-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.mp button{font-family:inherit;font-weight:700;font-size:15px;line-height:1;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #d9ccb8;background:#fff;color:#2b2320;cursor:pointer}
+.mp button.primary{background:#d0443a;border-color:#d0443a;color:#fff}
+.mp button.ghost{margin-left:auto}
+.mp .msg{min-height:20px;margin:10px 0 0;font-size:14px;color:#d0443a}
+</style>
+<div class="mp-back" id="mp-back">
+  <form class="mp" id="mp-form" autocomplete="off">
+    <h3>멘토 소개 수정</h3>
+    <p class="note">이 브라우저에만 저장됩니다. 멘토마다 자기 컴퓨터에서 링크를 열어 각자 고쳐 쓰세요.</p>
+    <label for="mp-file">사진</label>
+    <div class="photo"><img id="mp-prev" alt="사진 미리보기"><input type="file" id="mp-file" accept="image/*"></div>
+    <label for="mp-name">이름</label><input type="text" id="mp-name">
+    <label for="mp-tag">한 줄 소개</label><input type="text" id="mp-tag">
+    <label for="mp-b1">소개 항목 1</label><input type="text" id="mp-b1">
+    <label for="mp-b2">소개 항목 2</label><input type="text" id="mp-b2">
+    <label for="mp-msg">인사말 (줄바꿈 그대로 표시)</label><textarea id="mp-msg"></textarea>
+    <p class="msg" id="mp-msgline"></p>
+    <div class="mp-actions">
+      <button type="submit" class="primary">저장</button>
+      <button type="button" id="mp-close">닫기</button>
+      <button type="button" class="ghost" id="mp-reset">기본 소개로 되돌리기</button>
+    </div>
+  </form>
+</div>
+<script>
+{
+  const KEY = "mentor-profile:dream-juice";
+  const $ = (id) => document.getElementById(id);
+  const slide = $("mentor-slide");
+  const el = { photo: $("mentor-photo"), name: $("mentor-name"), tag: $("mentor-tag"), b1: $("mentor-b1"), b2: $("mentor-b2"), msg: $("mentor-msg") };
+  const def = { photo: el.photo.getAttribute("src"), html: {} };
+  ["name", "tag", "b1", "b2", "msg"].forEach((k) => def.html[k] = el[k].innerHTML);
+  const plain = (k) => { const d = document.createElement("div"); d.innerHTML = def.html[k].replace(/<br\s*\/?>/gi, "\n"); return d.textContent; };
+
+  let data = null;
+  try { data = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { data = null; }
+
+  function setLines(node, text) {
+    node.textContent = "";
+    String(text).split("\n").forEach((line, i) => { if (i) node.appendChild(document.createElement("br")); node.appendChild(document.createTextNode(line)); });
+  }
+  function render() {
+    if (!data) {
+      el.photo.src = def.photo;
+      ["name", "tag", "b1", "b2", "msg"].forEach((k) => el[k].innerHTML = def.html[k]);
+      return;
+    }
+    el.photo.src = data.photo || def.photo;
+    ["name", "tag", "b1", "b2"].forEach((k) => el[k].textContent = data[k] || "");
+    setLines(el.msg, data.msg || "");
+    el.photo.alt = "멘토 " + (data.name || "") + " 사진";
+  }
+  render();
+
+  const btn = document.createElement("button");
+  btn.type = "button"; btn.className = "mentor-btn"; btn.textContent = "멘토 소개 수정";
+  slide.appendChild(btn);
+
+  const back = $("mp-back"), form = $("mp-form"), prev = $("mp-prev"), file = $("mp-file"), note = $("mp-msgline");
+  let photo = null;
+  function open() {
+    const cur = data || { name: plain("name"), tag: plain("tag"), b1: plain("b1"), b2: plain("b2"), msg: plain("msg"), photo: null };
+    ["name", "tag", "b1", "b2", "msg"].forEach((k) => $("mp-" + k).value = cur[k] || "");
+    photo = cur.photo; prev.src = photo || def.photo; file.value = ""; note.textContent = "";
+    back.classList.add("open"); $("mp-name").focus();
+  }
+  function close() { back.classList.remove("open"); }
+  btn.addEventListener("mousedown", (e) => e.stopPropagation());
+  btn.addEventListener("click", (e) => { e.stopPropagation(); open(); });
+  $("mp-close").addEventListener("click", close);
+  back.addEventListener("mousedown", (e) => { if (e.target === back) close(); });
+  form.addEventListener("keydown", (e) => { e.stopPropagation(); if (e.key === "Escape") close(); });
+
+  file.addEventListener("change", () => {
+    const f = file.files && file.files[0]; if (!f) return;
+    const url = URL.createObjectURL(f), img = new Image();
+    img.onload = () => {
+      const W = 600, H = 810, c = document.createElement("canvas"); c.width = W; c.height = H;
+      const r = Math.max(W / img.width, H / img.height), w = img.width * r, h = img.height * r;
+      const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, W, H);
+      g.drawImage(img, (W - w) / 2, (H - h) / 2, w, h);
+      photo = c.toDataURL("image/jpeg", 0.85); prev.src = photo; URL.revokeObjectURL(url);
+    };
+    img.onerror = () => { note.textContent = "이 사진은 열 수 없습니다. JPG나 PNG 파일을 골라 주세요."; URL.revokeObjectURL(url); };
+    img.src = url;
+  });
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const next = { photo };
+    ["name", "tag", "b1", "b2", "msg"].forEach((k) => next[k] = $("mp-" + k).value.trim());
+    data = next; render();
+    try { localStorage.setItem(KEY, JSON.stringify(data)); close(); }
+    catch (err) { note.textContent = "화면에는 반영됐지만 이 브라우저에 저장하지 못했습니다. 새로고침하면 사라질 수 있어요."; }
+  });
+  $("mp-reset").addEventListener("click", () => {
+    data = null; render();
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    close();
+  });
+}
+</script>
+</body>
+</html>
