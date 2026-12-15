@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>글쓰기 · 방탄노른자</title>
+<link rel="stylesheet" href="https://uicdn.toast.com/editor/latest/toastui-editor.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/config.js"></script>
+<script src="assets/common.js"></script>
+<script src="https://uicdn.toast.com/editor/latest/toastui-editor-all.min.js"></script>
+<script src="https://uicdn.toast.com/editor/latest/i18n/ko-kr.js"></script>
+<style>
+  .writer { max-width: 980px; margin: 0 auto; padding: 28px 20px 40px; }
+  .panel { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; margin-bottom: 18px; }
+  .panel h2 { margin: 0 0 10px; font-size: 20px; }
+  .panel ol { padding-left: 20px; color: #3a3a3f; font-size: 15px; }
+  .panel ol li { margin-bottom: 4px; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 16px; align-items: center; }
+  .tabs .btn.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .tabs .who { margin-left: auto; font-size: 13px; color: var(--muted); }
+  .title-input { font-size: 26px; font-weight: 700; border: 0; border-bottom: 2px solid var(--line); border-radius: 0; padding: 10px 2px; width: 100%; font-family: inherit; background: transparent; letter-spacing: -.02em; }
+  .title-input:focus { outline: none; border-color: var(--yolk); }
+  .row { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 10px; margin: 14px 0; }
+  .row label { font-size: 12px; color: var(--muted); font-weight: 600; display: block; margin-bottom: 4px; }
+  .feat { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); margin: -4px 0 12px; cursor: pointer; }
+  .counter { font-size: 13px; color: var(--muted); text-align: right; margin-top: 4px; }
+  .counter .over { color: #c0392b; font-weight: 700; }
+  .counter .good { color: #2e8b57; font-weight: 700; }
+  .actions { display: flex; gap: 8px; justify-content: flex-end; align-items: center; margin-top: 14px; flex-wrap: wrap; }
+  .status { font-size: 14px; color: var(--muted); margin-right: auto; }
+  .manage-item { display: flex; align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .manage-item .t { flex: 1; min-width: 0; }
+  .manage-item .t b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .manage-item .t small { color: var(--muted); }
+  .toastui-editor-contents { font-family: "Pretendard", sans-serif; font-size: 16.5px; }
+  .admin h3 { font-size: 17px; margin: 30px 0 8px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--navy); }
+  .admin h3:first-of-type { border-top: 0; padding-top: 0; margin-top: 16px; }
+  .admin label { display: block; font-size: 13px; color: var(--muted); font-weight: 600; margin: 12px 0 4px; }
+  .admin textarea.field { resize: vertical; line-height: 1.6; }
+  .admin .hint { font-size: 14px; color: #6b5420; background: var(--yolk-soft); border-radius: 12px; padding: 12px 14px; margin: 0; }
+  .admin .two { display: grid; grid-template-columns: 1fr; gap: 0 10px; }
+  .book-edit { display: grid; grid-template-columns: 96px 1fr; gap: 14px; border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+  .book-edit .cover { display: flex; flex-direction: column; gap: 6px; align-items: center; }
+  .book-edit .cover img { width: 96px; border-radius: 6px; }
+  .book-edit .cover span { font-size: 12px; color: var(--muted); padding: 30px 0; }
+  .book-edit .cover label.btn { margin: 0; color: var(--ink); font-size: 12px; }
+  .book-edit .fields { display: grid; gap: 6px; }
+  .row-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+  .actions.sticky { position: sticky; bottom: 0; background: #fff; padding: 12px 0; margin-bottom: -12px; border-top: 1px solid var(--line); }
+  @media (min-width: 680px) { .admin .two { grid-template-columns: 1fr 1fr; } }
+  .toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 12px 20px; border-radius: 12px; font-size: 15px; z-index: 99; box-shadow: 0 8px 30px rgba(0,0,0,.2); }
+  .toast a { color: #ffd36b; }
+  @media (max-width: 680px) { .row { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="writer" id="app"></div>
+<script src="assets/write.js"></script>
+</body>
+</html>

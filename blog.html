@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>블로그 · 방탄노른자</title>
+<meta property="og:title" content="방탄노른자 블로그">
+<meta property="og:description" content="투자 마인드셋·심리케어, 건강하고 행복한 투자 이야기">
+<meta property="og:image" content="https://btyolk.github.io/images/og-default.jpg">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/config.js"></script>
+<script src="assets/common.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <div class="list-top">
+    <div class="toolbar" id="cats"></div>
+    <input class="search" id="q" placeholder="🔍 글 검색" type="search">
+  </div>
+  <div class="tag-filter" id="tagFilter"></div>
+  <ul class="post-list" id="list"><li class="empty">불러오는 중…</li></ul>
+  <button class="btn more-btn" id="more" hidden>더 보기</button>
+</main>
+
+<script>
+ready(() => {
+  renderChrome("blog");
+  const params = new URLSearchParams(location.search);
+  let cat = params.get("cat") || "전체";
+  let tag = params.get("tag") || "";
+  let all = [];
+  const PAGE = 10;
+  let shown = PAGE;
+
+  function syncURL() {
+    const u = new URLSearchParams();
+    if (cat !== "전체") u.set("cat", cat);
+    if (tag) u.set("tag", tag);
+    history.replaceState(null, "", "blog.html" + (u.toString() ? "?" + u : ""));
+  }
+
+  function drawCats() {
+    const cats = ["전체", ...SITE.categories];
+    document.getElementById("cats").innerHTML = cats.map(c => {
+      const n = c === "전체" ? all.length : all.filter(p => p.category === c).length;
+      return `<button class="cat-btn ${c === cat ? "on" : ""}" data-c="${esc(c)}">${esc(c)} <small>${n}</small></button>`;
+    }).join("");
+    document.querySelectorAll(".cat-btn").forEach(b => b.onclick = () => { cat = b.dataset.c; shown = PAGE; syncURL(); drawCats(); drawList(); });
+  }
+
+  function drawList() {
+    document.getElementById("tagFilter").innerHTML = tag ? `#${esc(tag)} 태그 글만 보는 중 <a href="#" id="clearTag">해제</a>` : "";
+    if (tag) document.getElementById("clearTag").onclick = e => { e.preventDefault(); tag = ""; shown = PAGE; syncURL(); drawList(); };
+    const k = document.getElementById("q").value.trim().toLowerCase();
+    const list = all.filter(p =>
+      (cat === "전체" || p.category === cat) &&
+      (!tag || (p.tags || []).includes(tag)) &&
+      (!k || (p.title + " " + (p.summary || "") + " " + (p.tags || []).join(" ")).toLowerCase().includes(k)));
+    document.getElementById("list").innerHTML =
+      list.length ? list.slice(0, shown).map(postItemHTML).join("") : `<li class="empty">해당하는 글이 없습니다.</li>`;
+    const more = document.getElementById("more");
+    more.hidden = list.length <= shown;
+    more.textContent = `더 보기 (${list.length - shown > 0 ? list.length - shown : 0}편 남음)`;
+  }
+
+  document.getElementById("q").oninput = () => { shown = PAGE; drawList(); };
+  document.getElementById("more").onclick = () => { shown += PAGE; drawList(); };
+  loadIndex().then(l => { all = l; drawCats(); drawList(); });
+});
+</script>
+</body>
+</html>

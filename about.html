@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>나의 투자 이야기 · 방탄노른자</title>
+<meta name="description" content="산골짜기 금융문맹 군인이 실패에서 원칙을 얻고, 공포 속에서 흔들리지 않는 투자자가 되기까지. 방탄노른자의 투자 이야기.">
+<link rel="canonical" href="https://btyolk.github.io/about.html">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="나의 투자 이야기 · 방탄노른자">
+<meta property="og:description" content="금융문맹 군인에서 건강하고 행복한 투자자로.">
+<meta property="og:image" content="https://btyolk.github.io/images/og-default.jpg">
+<meta property="og:url" content="https://btyolk.github.io/about.html">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/config.js"></script>
+<script src="assets/common.js"></script>
+</head>
+<body>
+<main class="page">
+  <h1>나의 투자 이야기</h1>
+  <p class="lead">금융문맹 군인에서 건강하고 행복한 투자자로</p>
+
+  <div class="story" id="story"></div>
+
+  <div class="block">
+    <h2>전체 이야기는 책에서</h2>
+    <p>『군인 월급으로 재테크 성공한 11명의 이야기』 중 「군대에서 순자산 10억 달성」에 실패와 깨달음의 과정을 담았습니다.</p>
+  </div>
+
+  <div class="cta-row">
+    <a class="btn primary" href="principles.html">나의 투자 원칙 보기</a>
+    <a class="btn" href="blog.html">블로그 글 읽기</a>
+  </div>
+</main>
+<script>
+ready(() => {
+  renderChrome("about");
+  const el = document.getElementById("story");
+  el.innerHTML = simpleText(SITE.story);
+  protect(el);
+});
+</script>
+</body>
+</html>

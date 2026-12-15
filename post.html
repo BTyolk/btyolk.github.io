@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<title>방탄노른자</title>
+<script>
+  // 예전 주소(post.html?id=…)로 들어오면 새 글 주소(p/…html)로 이동
+  var id = new URLSearchParams(location.search).get("id");
+  location.replace(id ? "p/" + encodeURIComponent(id) + ".html" : "blog.html");
+</script>
+</head>
+<body><a href="blog.html">블로그로 이동</a></body>
+</html>

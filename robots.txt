@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /write.html
+
+Sitemap: https://btyolk.github.io/sitemap.xml
