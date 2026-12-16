@@ -5,7 +5,16 @@
   window.esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   window.nl2br = s => esc(s).replace(/\n/g, "<br>");
   window.fmtDate = iso => { if (!iso) return ""; const d = new Date(iso); return `${d.getFullYear()}. ${d.getMonth() + 1}. ${d.getDate()}.`; };
-  window.isAdmin = () => { try { return !!localStorage.getItem("gh_token"); } catch (e) { return false; } };
+  // 관리자 상태: 글쓰기 화면에서 비밀번호로 잠금을 푼 같은 탭에서만, 30분 동안 유효
+  window.LOCK_MS = 30 * 60 * 1000;
+  window.isAdmin = () => {
+    try {
+      const t = sessionStorage.getItem("gh_token"), last = +sessionStorage.getItem("gh_last") || 0;
+      if (!t) return false;
+      if (Date.now() - last > LOCK_MS) { sessionStorage.removeItem("gh_token"); return false; }
+      return true;
+    } catch (e) { return false; }
+  };
 
   // 아이콘
   const I = {
@@ -43,7 +52,10 @@
       const r = await fetch("posts/index.json?t=" + Date.now(), { cache: "no-store" });
       if (!r.ok) return [];
       const list = await r.json();
-      return list.filter(p => !p.hidden).sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+      const now = new Date().toISOString(), admin = isAdmin();
+      // 예약 발행: 발행 시각 전에는 방문자에게 보이지 않음
+      return list.filter(p => !p.hidden && (admin || !p.date || p.date <= now))
+        .sort((a, b) => (b.date || "").localeCompare(a.date || ""));
     } catch (e) { return []; }
   };
 
@@ -72,6 +84,110 @@
     ["copy", "cut", "contextmenu", "dragstart", "selectstart"].forEach(ev => el.addEventListener(ev, e => e.preventDefault()));
   };
 
+  // 글 페이지 보안 정책: 허용한 곳의 코드·글꼴·영상만 사용
+  const ARTICLE_CSP = "default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://gc.zgo.at; " +
+    "style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; " +
+    "font-src 'self' data: https://cdn.jsdelivr.net https://fonts.gstatic.com; img-src 'self' data: https:; " +
+    "frame-src https://www.youtube.com https://www.youtube-nocookie.com; connect-src 'self' https://*.goatcounter.com; " +
+    "object-src 'none'; base-uri 'self'; form-action 'none'";
+
+  // ---------- 홈 화면 각 칸의 내용 (화면 표시와 검색용 정적 저장에 같이 사용) ----------
+  window.renderHomeSections = function (list) {
+    const P = S.profile || {};
+    const startFixed = [
+      { href: "about.html", t: "나의 투자 이야기", s: "금융문맹 군인에서 건강하고 행복한 투자자로" },
+      { href: "principles.html", t: "나의 투자 원칙", s: "믿음 & 간단, 투자 10계명" }
+    ];
+    const featured = list.filter(p => p.featured).slice(0, 3)
+      .map(p => ({ href: `p/${encodeURIComponent(p.id)}.html`, t: p.title, s: "대표글 · " + (p.category || "") }));
+    const startCard = c => `<a class="start-card" href="${c.href}"><b>${esc(c.t)}</b><small>${esc(c.s)}</small><span>→</span></a>`;
+    return {
+      hero: `
+    <img class="logo-img" src="${esc(P.logo || "images/logo.jpg")}" alt="방탄노른자 로고 — 그대여, 걱정 말아요!">
+    <div>
+      <h1 class="sr-only">${esc(P.name)} — ${esc(P.role)}</h1>
+      <div class="role">${esc(P.role)}</div>
+      <p class="intro">${(P.intro || []).map(esc).join("<br>")}</p>
+      <div class="chips">${(P.keywords || []).map(k => `<span class="chip">${esc(k)}</span>`).join("")}</div>
+      <div class="stats">${(P.stats || []).map(x => `<div><b>${esc(x.num)}</b><span>${esc(x.label)}</span></div>`).join("")}</div>
+      <div class="hero-btns">
+        <a class="btn primary" href="blog.html">글 읽기</a>
+        <button class="btn" data-contact>문의하기</button>
+      </div>
+    </div>`,
+      startList: [...startFixed, ...featured].map(startCard).join(""),
+      recent: list.length ? list.slice(0, 5).map(postItemHTML).join("") : `<li class="empty">아직 글이 없습니다.</li>`,
+      careerList: (S.career || []).map(c => `<li>${esc(c)}</li>`).join(""),
+      certList: (S.certificates || []).map(c => `<li>${esc(c)}</li>`).join(""),
+      bookList: (S.books || []).map(b => {
+        const tag = b.link ? "a" : "div";
+        return `<${tag} class="book" ${b.link ? `href="${esc(b.link)}" target="_blank" rel="noopener"` : ""}>
+      <img src="${esc(b.cover)}" alt="${esc(b.title)} 표지" loading="lazy">
+      <div>
+        <h3>${esc(b.title)}</h3>
+        ${b.sub ? `<div class="bsub">${esc(b.sub)}</div>` : ""}
+        <div class="note">${esc(b.note)}</div>
+        <p class="desc">${esc(b.desc)}</p>
+        ${b.link ? `<span class="buy">교보문고에서 보기 ↗</span>` : ""}
+      </div></${tag}>`;
+      }).join(""),
+      lectureList: (S.lectures || []).map(l => `
+    <div class="lecture">
+      <h3>${esc(l.title)}</h3>
+      <div class="sub">${esc(l.sub)}</div>
+      ${(l.lines || []).map(t => `<p>${nl2br(t)}</p>`).join("")}
+      <ul>${(l.topics || []).map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+      ${l.button && l.button.url ? `<a class="btn dark" href="${esc(l.button.url)}" target="_blank" rel="noopener">${esc(l.button.label)} ↗</a>` : ""}
+    </div>`).join("") + ((S.talks || []).length ? `
+    <div class="lecture talk">
+      <h3>출강 · 강연</h3>
+      <div class="sub">부대·기관·모임 어디든 찾아갑니다</div>
+      <ul>${S.talks.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+      <button class="btn" data-contact>출강 문의하기</button>
+    </div>` : ""),
+      contactList: contactButtonsHTML()
+    };
+  };
+  // index.html 의 <!--S:이름--> … <!--/S:이름--> 사이를 채움
+  window.fillHomeHTML = (html, sec) => Object.keys(sec).reduce((h, k) =>
+    h.replace(new RegExp(`(<!--S:${k}-->)[\\s\\S]*?(<!--/S:${k}-->)`), (_, a, b) => a + sec[k] + b), html);
+
+  // ---------- 검색엔진용 사이트 지도·RSS ----------
+  const visible = list => { const now = new Date().toISOString(); return list.filter(p => !p.hidden && (!p.date || p.date <= now)); };
+  const xmlEsc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" }[c]));
+  window.sitemapXML = function (list) {
+    const today = new Date().toISOString().slice(0, 10);
+    const urls = ["", "blog.html", "about.html", "principles.html"].map(u => `  <url><loc>${S.url}/${u}</loc><lastmod>${today}</lastmod></url>`)
+      .concat(visible(list).map(p => `  <url><loc>${S.url}/p/${encodeURIComponent(p.id)}.html</loc><lastmod>${(p.updated || p.date).slice(0, 10)}</lastmod></url>`));
+    return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`;
+  };
+  window.rssXML = function (list) {
+    const items = visible(list).slice(0, 30).map(p => {
+      const link = `${S.url}/p/${encodeURIComponent(p.id)}.html`;
+      return `    <item>
+      <title>${xmlEsc(p.title)}</title>
+      <link>${link}</link>
+      <guid isPermaLink="true">${link}</guid>
+      <category>${xmlEsc(p.category)}</category>
+      <description>${xmlEsc(p.summary)}</description>
+      <pubDate>${new Date(p.date).toUTCString()}</pubDate>
+    </item>`;
+    }).join("\n");
+    return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>${xmlEsc(S.title)} 블로그</title>
+    <link>${S.url}/</link>
+    <atom:link href="${S.url}/rss.xml" rel="self" type="application/rss+xml"/>
+    <description>${xmlEsc((S.profile && S.profile.role) || "")}</description>
+    <language>ko</language>
+    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
+${items}
+  </channel>
+</rss>
+`;
+  };
+
   // 글 한 편의 정적 페이지 (검색엔진·카톡 미리보기용, 본문 포함) — 글쓰기에서 발행할 때 생성
   window.articlePageHTML = function (m, bodyHTML) {
     const url = `${S.url}/p/${encodeURIComponent(m.id)}.html`;
@@ -88,6 +204,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="${ARTICLE_CSP}">
 <base href="../">
 <title>${esc(m.title)} · ${esc(S.title)}</title>
 <meta name="description" content="${esc(m.summary)}">
@@ -141,7 +258,7 @@ ${bodyHTML}
           <a href="about.html" class="${active === "about" ? "on" : ""}">소개</a>
           <a href="principles.html" class="${active === "principles" ? "on" : ""}">원칙</a>
           <a href="index.html#lectures">강의</a>
-          ${isAdmin() || active === "write" ? `<a href="write.html" class="write-link">✎ 글쓰기</a>` : ""}
+          ${isAdmin() || active === "write" ? `<a href="write.html" class="write-link">✎<span> 글쓰기</span></a>` : ""}
         </nav>
       </div>`;
     document.body.prepend(header);
@@ -162,6 +279,7 @@ ${bodyHTML}
       document.getElementById("fab").onclick = () => open(true);
       document.getElementById("sheetBg").onclick = () => open(false);
       window.openContact = () => open(true);
+      document.addEventListener("click", e => { if (e.target.closest && e.target.closest("[data-contact]")) open(true); });
     }
 
     const footer = document.createElement("footer");
@@ -169,7 +287,7 @@ ${bodyHTML}
     footer.innerHTML = `<div class="wrap">
       <div>© ${new Date().getFullYear()} ${esc(S.profile.name)} · ${esc(S.tagline)}</div>
       <div class="foot-links">${S.contacts.map(c => `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.label)}</a>`).join(" · ")}
-        · <a href="write.html" title="관리자">✎</a></div>
+</div>
       ${S.disclaimer ? `<div class="copy-note">${esc(S.disclaimer)}</div>` : ""}
       <div class="copy-note">이 사이트의 글과 이미지는 저작권 보호를 받습니다. 무단 복제·전재를 금합니다.</div>
     </div>`;

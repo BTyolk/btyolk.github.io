@@ -3,21 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' data: https://cdn.jsdelivr.net https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <title>글쓰기 · 방탄노른자</title>
-<link rel="stylesheet" href="https://uicdn.toast.com/editor/latest/toastui-editor.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/suneditor@2/dist/css/suneditor.min.css">
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/config.js"></script>
 <script src="assets/common.js"></script>
-<script src="https://uicdn.toast.com/editor/latest/toastui-editor-all.min.js"></script>
-<script src="https://uicdn.toast.com/editor/latest/i18n/ko-kr.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/suneditor@2/dist/suneditor.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/suneditor@2/src/lang/ko.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
 <style>
   .writer { max-width: 980px; margin: 0 auto; padding: 28px 20px 40px; }
   .panel { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; margin-bottom: 18px; }
   .panel h2 { margin: 0 0 10px; font-size: 20px; }
   .panel ol { padding-left: 20px; color: #3a3a3f; font-size: 15px; }
   .panel ol li { margin-bottom: 4px; }
-  .tabs { display: flex; gap: 8px; margin-bottom: 16px; align-items: center; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 16px; align-items: center; flex-wrap: wrap; }
   .tabs .btn.on { background: var(--ink); color: #fff; border-color: var(--ink); }
   .tabs .who { margin-left: auto; font-size: 13px; color: var(--muted); }
   .title-input { font-size: 26px; font-weight: 700; border: 0; border-bottom: 2px solid var(--line); border-radius: 0; padding: 10px 2px; width: 100%; font-family: inherit; background: transparent; letter-spacing: -.02em; }
@@ -53,6 +57,31 @@
   .toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 12px 20px; border-radius: 12px; font-size: 15px; z-index: 99; box-shadow: 0 8px 30px rgba(0,0,0,.2); }
   .toast a { color: #ffd36b; }
   @media (max-width: 680px) { .row { grid-template-columns: 1fr; } }
+  /* 편집기 */
+  .sun-editor { border-radius: 12px; overflow: hidden; border-color: var(--line); font-family: "Pretendard", sans-serif; }
+  .sun-editor .se-toolbar { background: #faf8f3; outline: none; }
+  .sun-editor-editable { font-family: "Pretendard", sans-serif; font-size: 16px; line-height: 1.9; color: var(--ink); padding: 22px 20px; }
+  .sun-editor-editable blockquote { border-left: 4px solid var(--yolk); background: var(--yolk-soft); padding: 8px 16px; color: #4a3b1a; }
+  .meta-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 8px 0 12px; }
+  .badge { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #e8eef8; color: var(--navy); }
+  .badge.sched { background: #fff0d1; color: #8a5a00; }
+  .lock-box { max-width: 420px; margin: 40px auto; text-align: center; }
+  .lock-box .field { margin: 6px 0; text-align: center; }
+  .lock-box .ic { font-size: 40px; }
+  .pw-rule { font-size: 13px; color: var(--muted); text-align: left; margin: 4px 0 10px; }
+  .draft-item { display: flex; gap: 10px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .draft-item .t { flex: 1; min-width: 0; }
+  .draft-item .t b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .draft-item .t small { color: var(--muted); }
+  @media (max-width: 520px) {
+    .writer { padding: 18px 12px 40px; }
+    .panel { padding: 16px; }
+    .tabs .btn { font-size: 13px; padding: 7px 10px; }
+    .tabs .who { width: 100%; margin-left: 0; }
+    .title-input { font-size: 21px; }
+    .manage-item { flex-wrap: wrap; }
+    .manage-item .t { flex-basis: 100%; }
+  }
 </style>
 </head>
 <body>

@@ -1,4 +1,6 @@
 @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+/* 글쓰기에서 고를 수 있는 무료(OFL) 글꼴 — 글에 실제로 쓰인 글자만 내려받습니다 */
+@import url("https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Nanum+Gothic:wght@400;700;800&family=Nanum+Pen+Script&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap");
 
 /* 모바일 우선 설계: 기본값은 휴대폰, 넓은 화면은 아래 @media에서 확장 */
 :root {
@@ -252,3 +254,42 @@ footer.site-footer a { color: inherit; text-decoration: none; }
   .share-bar .btn { flex: none; min-width: 140px; }
 }
 .content blockquote p:last-child { margin-bottom: 0; }
+
+/* ---------- 글 본문 꾸미기 (글쓰기 편집기와 글 페이지 공통) ---------- */
+.content .__se__q1, .sun-editor-editable .__se__q1 { border-left: 4px solid var(--yolk); background: var(--yolk-soft); padding: 12px 18px; border-radius: 0 12px 12px 0; color: #4a3b1a; }
+.content .__se__q2, .sun-editor-editable .__se__q2 { text-align: center; font-size: 1.12em; font-weight: 700; color: var(--navy); padding: 30px 12px 14px; position: relative; }
+.content .__se__q2::before, .sun-editor-editable .__se__q2::before { content: "\201C"; position: absolute; top: -6px; left: 50%; transform: translateX(-50%); font-size: 48px; color: var(--yolk); font-family: Georgia, serif; line-height: 1; }
+.content .__se__q3, .sun-editor-editable .__se__q3 { border: 1px solid var(--line); background: #fff; border-radius: 14px; padding: 14px 18px; box-shadow: 0 4px 14px rgba(0,0,0,.04); }
+.content hr.__se__solid { border: 0; border-top: 1px solid #d9d2c3; }
+.content hr.__se__dotted { border: 0; border-top: 3px dotted #d9c79e; width: 120px; margin: 2em auto; }
+.content hr.__se__dashed { border: 0; border-top: 2px dashed #d9d2c3; }
+.content .se-component { margin: 1.4em 0; clear: both; }
+.content .se-component figure { margin: 0 auto; max-width: 100%; }
+.content .se-image-container figure img { margin: 0 auto; max-width: 100%; height: auto !important; }
+.content .__se__float-left { float: left; margin: 0 1em .6em 0; clear: none; }
+.content .__se__float-right { float: right; margin: 0 0 .6em 1em; clear: none; }
+.content .__se__float-center figure, .content .__se__float-none figure { margin-left: auto; margin-right: auto; }
+.content figcaption { font-size: 14px; color: var(--muted); text-align: center; margin-top: 6px; line-height: 1.5; }
+.content .se-video-container figure { position: relative; width: 100% !important; height: 0 !important; padding-bottom: 56.25% !important; }
+.content .se-video-container iframe { position: absolute; inset: 0; width: 100% !important; height: 100% !important; border: 0; border-radius: 10px; }
+.content::after { content: ""; display: block; clear: both; }
+.content span[style*="font-size"] { line-height: 1.6; }
+
+/* ---------- 좁은 휴대폰 화면(아이폰 등) 넘침 방지 ---------- */
+html, body { overflow-x: hidden; }
+.chip { white-space: nowrap; }
+@media (max-width: 420px) {
+  .site-header .wrap { padding: 0 14px; }
+  .brand { font-size: 16px; gap: 6px; }
+  .brand img { width: 24px; height: 24px; }
+  nav a { margin-left: 12px; font-size: 14.5px; }
+  nav a.write-link { padding: 5px 9px; }
+  nav a.write-link span { display: none; }
+  .stats b { font-size: 19px; }
+  .stats span { font-size: 11.5px; }
+  .content img, .content iframe, .content table { max-width: 100%; }
+}
+@media (max-width: 759px) {
+  .toolbar { flex-wrap: wrap; overflow: visible; padding-top: 16px; }
+  .cat-btn { font-size: 13.5px; padding: 5px 12px; }
+}
