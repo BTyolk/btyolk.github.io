@@ -6,7 +6,7 @@ ready(async function () {
   const content = document.getElementById("content");
   if (!isAdmin()) protect(content);
   content.querySelectorAll("a").forEach(a => { if (a.host !== location.host) { a.target = "_blank"; a.rel = "noopener"; } });
-  if (isAdmin()) document.getElementById("adminSlot").innerHTML = `<a class="btn sm" href="write.html?edit=${encodeURIComponent(id)}">✎ 수정</a>`;
+  if (isAdmin() || isMyDevice()) document.getElementById("adminSlot").innerHTML = `<a class="btn sm" href="write.html?edit=${encodeURIComponent(id)}">${isAdmin() ? "✎" : "🔒"} 수정</a>`;
 
   const list = await loadIndex();
   const i = list.findIndex(p => p.id === id);

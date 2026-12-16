@@ -7,6 +7,8 @@
   window.fmtDate = iso => { if (!iso) return ""; const d = new Date(iso); return `${d.getFullYear()}. ${d.getMonth() + 1}. ${d.getDate()}.`; };
   // 관리자 상태: 글쓰기 화면에서 비밀번호로 잠금을 푼 같은 탭에서만, 30분 동안 유효
   window.LOCK_MS = 30 * 60 * 1000;
+  // 글쓰기를 연결해 둔 본인 기기인지 (방문자 기기에는 없음)
+  window.isMyDevice = () => { try { return !!localStorage.getItem("gh_vault"); } catch (e) { return false; } };
   window.isAdmin = () => {
     try {
       const t = sessionStorage.getItem("gh_token"), last = +sessionStorage.getItem("gh_last") || 0;
@@ -148,6 +150,32 @@
       contactList: contactButtonsHTML()
     };
   };
+  // 소개·원칙 페이지 내용
+  window.renderAboutSections = function () {
+    const A = S.about || {};
+    return {
+      aboutLead: esc(A.lead || ""),
+      story: simpleText(S.story),
+      aboutBook: A.bookTitle || A.bookText ? `<h2>${esc(A.bookTitle || "")}</h2>${simpleText(A.bookText)}` : ""
+    };
+  };
+  window.renderPrinciplesSections = function () {
+    const R = S.principles || {};
+    return {
+      prLead: esc(R.lead || ""),
+      prHealthy: `<h2>${esc(R.healthyTitle || "")}</h2>${simpleText(R.healthyText)}
+    <div class="def">
+      <div><b>건강한 투자</b><br>${esc(R.healthyDef || "")}</div>
+      <div><b>행복한 투자</b><br>${esc(R.happyDef || "")}</div>
+    </div>`,
+      prSimple: `<h2>${esc(R.simpleTitle || "")}</h2>${simpleText(R.simpleText)}`,
+      prRules: `<h2>${esc(R.rulesTitle || "")}</h2>
+    <ol class="rules">${(R.rules || []).map(x => `<li>${esc(x)}</li>`).join("")}</ol>`
+    };
+  };
+  // 정적 내용 채우기(검색엔진용) + 화면에서 최신 내용으로 다시 채우기
+  window.applySections = sec => Object.keys(sec).forEach(k => { const el = document.getElementById(k); if (el) el.innerHTML = sec[k]; });
+
   // index.html 의 <!--S:이름--> … <!--/S:이름--> 사이를 채움
   window.fillHomeHTML = (html, sec) => Object.keys(sec).reduce((h, k) =>
     h.replace(new RegExp(`(<!--S:${k}-->)[\\s\\S]*?(<!--/S:${k}-->)`), (_, a, b) => a + sec[k] + b), html);
@@ -258,7 +286,7 @@ ${bodyHTML}
           <a href="about.html" class="${active === "about" ? "on" : ""}">소개</a>
           <a href="principles.html" class="${active === "principles" ? "on" : ""}">원칙</a>
           <a href="index.html#lectures">강의</a>
-          ${isAdmin() || active === "write" ? `<a href="write.html" class="write-link">✎<span> 글쓰기</span></a>` : ""}
+          ${isAdmin() || isMyDevice() || active === "write" ? `<a href="write.html" class="write-link" title="${isAdmin() ? "글쓰기" : "잠금 해제 후 글쓰기"}">${isAdmin() ? "✎" : "🔒"}<span> 글쓰기</span></a>` : ""}
         </nav>
       </div>`;
     document.body.prepend(header);

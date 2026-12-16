@@ -140,6 +140,14 @@
     say("홈 화면 갱신 중…");
     await writeHome(list);
   }
+  async function writeStaticPage(path, sec) {
+    const f = await getFile(path);
+    if (!f) return;
+    const html = b64decode(f.content);
+    if (!html.includes("<!--S:")) return;
+    const out = fillHomeHTML(html, sec);
+    if (out !== html) await putFile(path, b64encode(out), path + " 갱신(검색용)");
+  }
   async function writeHome(list) {
     const f = await getFile("index.html");
     if (!f) return;
@@ -628,6 +636,7 @@
       d = f ? JSON.parse(b64decode(f.content)) : {};
     } catch (e) { view.innerHTML = `<div class="panel"><p class="empty">불러오지 못했습니다: ${esc(e.message)}</p></div>`; return; }
     const P = d.profile || {}, L = (d.lectures || [])[0] || { button: {} };
+    const AB = d.about || {}, PR = d.principles || {};
     const insta = (d.contacts || []).find(c => c.kind === "insta") || {};
     const kakao = (d.contacts || []).find(c => c.kind === "kakao") || {};
     let books = JSON.parse(JSON.stringify(d.books || []));
@@ -669,10 +678,26 @@
         <div class="two"><div><label>카카오톡 오픈채팅 주소</label><input class="field" id="a_ku" value="${esc(kakao.url)}"></div>
         <div><label>오픈채팅 설명</label><input class="field" id="a_ks" value="${esc(kakao.sub)}"></div></div>
 
-        <h3>나의 투자 이야기</h3>
+        <h3>소개 페이지</h3>
+        <label>맨 위 부제</label><input class="field" id="a_alead" value="${esc(AB.lead)}">
+        <label>아래 안내 — 제목</label><input class="field" id="a_abt" value="${esc(AB.bookTitle)}">
+        <label>아래 안내 — 내용 (문단 사이는 빈 줄)</label><textarea class="field" id="a_abx" rows="3">${esc(AB.bookText)}</textarea>
+
+        <h3>나의 투자 이야기 (소개 페이지 본문)</h3>
         <label>본문 — <code>## 제목</code>은 중간 제목, 빈 줄은 문단 나눔, <code>**글자**</code>는 굵게</label>
         <textarea class="field" id="a_story" rows="16">${esc(d.story)}</textarea>
         <div class="counter" id="a_storyCount"></div>
+
+        <h3>원칙 페이지</h3>
+        <label>맨 위 부제</label><input class="field" id="r_lead" value="${esc(PR.lead)}">
+        <label>첫째 칸 — 제목</label><input class="field" id="r_ht" value="${esc(PR.healthyTitle)}">
+        <label>첫째 칸 — 설명 (문단 사이는 빈 줄)</label><textarea class="field" id="r_hx" rows="3">${esc(PR.healthyText)}</textarea>
+        <div class="two"><div><label>'건강한 투자' 뜻</label><input class="field" id="r_hd" value="${esc(PR.healthyDef)}"></div>
+        <div><label>'행복한 투자' 뜻</label><input class="field" id="r_pd" value="${esc(PR.happyDef)}"></div></div>
+        <label>둘째 칸 — 제목</label><input class="field" id="r_st" value="${esc(PR.simpleTitle)}">
+        <label>둘째 칸 — 내용 (문단 사이는 빈 줄)</label><textarea class="field" id="r_sx" rows="4">${esc(PR.simpleText)}</textarea>
+        <label>셋째 칸 — 제목</label><input class="field" id="r_rt" value="${esc(PR.rulesTitle)}">
+        <label>셋째 칸 — 원칙 목록 (한 줄에 하나, 번호는 자동)</label><textarea class="field" id="r_rules" rows="10">${esc((PR.rules || []).join("\n"))}</textarea>
 
         <h3>기타</h3>
         <label>투자 면책 문구 (모든 글 아래·홈 하단)</label><textarea class="field" id="a_disc" rows="2">${esc(d.disclaimer)}</textarea>
@@ -755,6 +780,13 @@
           { label: "카카오톡 오픈채팅", sub: v("a_ks").trim(), url: v("a_ku").trim(), kind: "kakao" }
         ].filter(c => c.url),
         story: v("a_story").trim(),
+        about: { ...AB, lead: v("a_alead").trim(), bookTitle: v("a_abt").trim(), bookText: v("a_abx").trim() },
+        principles: {
+          ...PR, lead: v("r_lead").trim(),
+          healthyTitle: v("r_ht").trim(), healthyText: v("r_hx").trim(), healthyDef: v("r_hd").trim(), happyDef: v("r_pd").trim(),
+          simpleTitle: v("r_st").trim(), simpleText: v("r_sx").trim(),
+          rulesTitle: v("r_rt").trim(), rules: list("r_rules")
+        },
         disclaimer: v("a_disc").trim(),
         categories: list("a_cats")
       };
@@ -765,6 +797,9 @@
         d = out; Object.assign(S, out);
         st.textContent = "홈 화면(검색용) 갱신 중…";
         await writeHome(posts.length ? posts : await readIndex());
+        st.textContent = "소개·원칙 페이지(검색용) 갱신 중…";
+        await writeStaticPage("about.html", renderAboutSections());
+        await writeStaticPage("principles.html", renderPrinciplesSections());
         st.textContent = "저장 완료";
         toast(`저장되었습니다. 1~2분 뒤 반영됩니다. <a href="index.html" target="_blank">홈 보기</a>`, 6000);
       } catch (e) { st.textContent = ""; toast("저장 실패: " + esc(e.message), 6000); }
