@@ -9,6 +9,8 @@
   window.LOCK_MS = 30 * 60 * 1000;
   // 글쓰기를 연결해 둔 본인 기기인지 (방문자 기기에는 없음)
   window.isMyDevice = () => { try { return !!localStorage.getItem("gh_vault"); } catch (e) { return false; } };
+  // 홈 화면에 추가한 앱으로 열었는지 (아이폰·안드로이드)
+  window.isHomeApp = () => { try { return window.navigator.standalone === true || matchMedia("(display-mode: standalone)").matches; } catch (e) { return false; } };
   window.isAdmin = () => {
     try {
       const t = sessionStorage.getItem("gh_token"), last = +sessionStorage.getItem("gh_last") || 0;
@@ -286,7 +288,7 @@ ${bodyHTML}
           <a href="about.html" class="${active === "about" ? "on" : ""}">소개</a>
           <a href="principles.html" class="${active === "principles" ? "on" : ""}">원칙</a>
           <a href="index.html#lectures">강의</a>
-          ${isAdmin() || isMyDevice() || active === "write" ? `<a href="write.html" class="write-link" title="${isAdmin() ? "글쓰기" : "잠금 해제 후 글쓰기"}">${isAdmin() ? "✎" : "🔒"}<span> 글쓰기</span></a>` : ""}
+          ${isAdmin() || isMyDevice() || isHomeApp() || active === "write" ? `<a href="write.html" class="write-link" title="${isAdmin() ? "글쓰기" : "잠금 해제 후 글쓰기"}">${isAdmin() ? "✎" : "🔒"}<span> 글쓰기</span></a>` : ""}
         </nav>
       </div>`;
     document.body.prepend(header);
